@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "ShareMeal — Good Food, Shared",
+  "short_name": "ShareMeal",
+  "description": "Connect surplus food donors, NGOs and volunteers for trusted food redistribution.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f8f3",
+  "theme_color": "#174d3a",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

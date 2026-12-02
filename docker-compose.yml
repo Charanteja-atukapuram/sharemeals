@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: sharemeal
+      POSTGRES_USER: sharemeal
+      POSTGRES_PASSWORD: sharemeal_local_password
+    ports: ["5432:5432"]
+    volumes: ["sharemeal_pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sharemeal -d sharemeal"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    environment:
+      APP_ENV: development
+      SECRET_KEY: local-development-secret-change-before-deploy
+      DATABASE_URL: postgresql+psycopg://sharemeal:sharemeal_local_password@db:5432/sharemeal
+      CORS_ORIGINS: http://localhost:5173
+      OSRM_BASE_URL: https://router.project-osrm.org
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000/api
+    ports: ["5173:80"]
+    depends_on: [backend]
+volumes:
+  sharemeal_pgdata:
