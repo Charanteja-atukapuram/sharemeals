@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ShareMeal
 
 **AI-assisted surplus food redistribution and volunteer logistics** — a three-role application for Donors, NGOs and Volunteers. There is intentionally no Administrator role or dashboard in this implementation.
@@ -217,3 +218,6 @@ PWA assets live in `frontend/public/manifest.webmanifest`, `frontend/public/icon
 - Docker image build and live browser E2E: not run in this environment.
 
 Do not interpret the food eligibility screen as a food-safety certification. Before real-world use, have the operating NGO and relevant food-safety authority define and enforce the actual handling, temperature, allergen, transport and distribution procedures.
+=======
+# sharemeal
+>>>>>>> bf9aefd9234f1605a8dd0dbe44f3c0e5fe994ade
